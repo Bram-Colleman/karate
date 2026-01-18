@@ -42,7 +42,29 @@ body {
   font-family: 'Inter';
   padding-bottom: 10000000px;
   scroll-behavior: smooth;
+  max-width: 100vh;
+  overflow-x: hidden;
 }
+
+//Helper classes
+.d-flex {
+  display: flex;
+}
+.container {
+  max-width: 1600px;
+  margin: auto;
+}
+.m-0 {
+  margin: 0 !important;
+}
+.my-5 {
+  margin-top: 5rem;
+  margin-bottom: 5rem;
+}
+.gap-2 {
+  gap: 2rem;
+}
+
 nav {
   z-index: 100;
   .hamburger {
@@ -91,6 +113,36 @@ nav {
     }
   }
 }
+a {
+  color: @main-text;
+  text-decoration: none;
+  transition: color .2s;
+  &:hover {
+    color: @hover-text;
+  }
+}
+h1 {
+  font-family: 'Orewa';
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+table {
+  width: 100%;
+
+  thead {
+    text-align: left;
+    tr {
+      border-bottom: 2px solid red;
+    }
+    th {
+      border-bottom: 1px solid @main-text;
+    }
+  }
+  td {
+    word-wrap: break-word;
+    max-width: 400px;
+  }
+}
 
 .hero {
   padding: 5rem 0;
@@ -127,9 +179,6 @@ nav {
       right: -1000000%;
     }
   }
-  h1 {
-    font-family: 'Orewa';
-  }
   @media @mobile {
     margin-top: 80px;
     flex-direction: column;
@@ -147,49 +196,18 @@ nav {
     }
   }
 }
-a {
-  color: @main-text;
-  text-decoration: none;
-  transition: color .2s;
-  &:hover {
-    color: @hover-text;
-  }
-}
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
 
-.card {
-  padding: 2em;
-}
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-}
+
+
+//@media (prefers-color-scheme: light) {
+//  :root {
+//    color: #213547;
+//    background-color: #ffffff;
+//  }
+//  button {
+//    background-color: #f9f9f9;
+//  }
+//}
