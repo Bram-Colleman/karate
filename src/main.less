@@ -1,0 +1,195 @@
+@font-face { font-family: Orewa; src: url('./assets/OREWA.otf'); }
+@background: #242424;
+@main-text: rgba(255, 255, 255, 0.87);
+@hover-text: #C20D0D;
+
+//screen sizes
+@screen-xs-min: 480px;
+@screen-sm-min: 768px;
+@screen-md-min: 992px;
+@screen-lg-min: 1200px;
+@screen-xs-max: 768px;
+@screen-sm-max: 992px;
+@screen-md-max: 1200px;
+@mobile: ~"only screen and (max-width: @{screen-xs-min})";
+@tablet: ~"only screen and (max-width: @{screen-md-min})";
+@desktop: ~"only screen and (min-width: @{screen-lg-min})";
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: @main-text;
+  background-color: @background;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+* {
+  box-sizing: border-box;
+}
+
+#app {
+  width: 100vw;
+  overflow-x: hidden;
+}
+body {
+  margin: 0;
+  font-family: 'Inter';
+  padding-bottom: 10000000px;
+  scroll-behavior: smooth;
+}
+nav {
+  z-index: 100;
+  .hamburger {
+    display: none;
+    width: 48px;
+    height: 48px;
+    background: url("./assets/hamburger.svg") center center / contain;
+    margin-left: auto;
+    color: @main-text;
+  }
+  ul {
+    display: flex;
+    justify-content: flex-end;
+    gap: 2rem;
+    margin: 0;
+    font-size: 24px;
+    padding: 2rem 4rem;
+    font-family: 'Orewa';
+    li {
+      list-style-type: none;
+      user-select: none;
+    }
+  }
+  @media @mobile {
+    padding: 1rem;
+    .hamburger { display: block}
+    ul {display: none}
+    position: fixed;
+    width: 100vw;
+    .enabled {
+      display: flex !important;
+      flex-direction: column;
+      margin-left: -1rem;
+      padding: 0;
+      gap: 0;
+      li {
+        padding: 1rem 2rem;
+      }
+    }
+    &:has(.enabled) {
+      border-bottom: 2px solid @main-text;
+      background: color-mix(in srgb, @background, #ffffff 5%);
+      .hamburger {
+        background: url("./assets/hamburger-close.svg") center center / contain;
+      }
+    }
+  }
+}
+
+.hero {
+  padding: 5rem 0;
+  max-width: 1600px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .hero-content {
+    display: flex;
+    flex-basis: 40%;
+    gap: 2rem;
+    &>div {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+  .hero-img {
+    flex-basis: 60%;
+    position: relative;
+    img {
+      width: 100%;
+    }
+    &::after {
+      content: "";
+      background: @hover-text;
+      opacity: 20%;
+      z-index: -1;
+      position: absolute;
+      top: 30%;
+      bottom: 30%;
+      left: 5%;
+      right: -1000000%;
+    }
+  }
+  h1 {
+    font-family: 'Orewa';
+  }
+  @media @mobile {
+    margin-top: 80px;
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+    padding: 0;
+    .hero-content {
+      padding: 4rem 2rem 1rem 2rem;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    .logo-hero {
+      width: 75%;
+    }
+  }
+}
+a {
+  color: @main-text;
+  text-decoration: none;
+  transition: color .2s;
+  &:hover {
+    color: @hover-text;
+  }
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+.card {
+  padding: 2em;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
